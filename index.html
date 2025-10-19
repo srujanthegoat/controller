@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Welcome Srujan</h1>
+  <div class="controller-body">
+    <div class="left-section">
+      <div class="left-joystick" id="left-joystick"></div>
+      <div class="control-btn">
+        <button>&#x2191;</button>
+        <button>&#x2190;</button>
+        <button>&#x2192;</button>
+        <button>&#x2193;</button>
+      </div>
+    </div>
+
+    <div class="middle-section" id="touch-pad"></div>
+    
+    <div class="right-section">
+      <div class="move-btn">
+        <button>X</button>
+        <button>Y</button>
+        <button>A</button>
+        <button>B</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  // For now, we'll just log which button was pressed.
+  // Later we can send commands to TV.
+
+  // --- Button Controls ---
+  const buttons = document.querySelectorAll(".control-btn button, .move-btn button");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      console.log("Button pressed:", btn.textContent);
+      // In future: socket.send(btn.textContent);
+    });
+  });
+
+  // --- Touchpad Controls ---
+  const touchPad = document.getElementById("touch-pad");
+  let startX = 0;
+  let startY = 0;
+
+  touchPad.addEventListener("touchstart", (e) => {
+    const touch = e.touches[0];
+    startX = touch.clientX;
+    startY = touch.clientY;
+  });
+
+  touchPad.addEventListener("touchmove", (e) => {
+    const touch = e.touches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+
+    // You can change this to send directions based on swipe
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx > 30) console.log("Swipe Right");
+      else if (dx < -30) console.log("Swipe Left");
+    } else {
+      if (dy > 30) console.log("Swipe Down");
+      else if (dy < -30) console.log("Swipe Up");
+    }
+  });
+
+  touchPad.addEventListener("touchend", () => {
+    console.log("Touch released");
+  });
+
+  </script>
+</body>
+</html>
